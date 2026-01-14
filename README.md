@@ -1,0 +1,2 @@
+# intern-project2
+This project demonstrates advanced frontend development concepts using HTML, CSS, and JavaScript. It includes responsive design implementation, interactive components, and API integration.  Features:  Responsive layout using CSS media queries  Interactive quiz with dynamic scoring  Image carousel with navigation controls  Real-time API data fetching and display  Clean and efficient JavaScript DOM manipulation

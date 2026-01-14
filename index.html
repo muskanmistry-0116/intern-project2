@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advanced Styling and JavaScript</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f9f8;
+    margin:0;
+    padding:20px;
+}
+.container{
+    max-width:1000px;
+    margin:auto;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+h1{text-align:center;color:#0a6c5d;}
+section{margin:30px 0;}
+button{
+    padding:10px 15px;
+    background:#0a6c5d;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+button:hover{background:#075349;}
+
+/* Quiz */
+.quiz p{font-weight:bold;}
+.quiz button{margin:5px 0; display:block; width:100%;}
+
+/* Carousel */
+.carousel img{
+    width:100%;
+    height:300px;
+    object-fit:cover;
+    border-radius:10px;
+}
+
+/* API Box */
+.api-box{
+    background:#e9f7f5;
+    padding:15px;
+    border-radius:8px;
+}
+
+/* Responsive Design */
+@media(max-width:768px){
+    h1{font-size:22px;}
+    .carousel img{height:200px;}
+}
+@media(max-width:480px){
+    body{padding:10px;}
+    button{width:100%;}
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h1>Advanced Styling and JavaScript</h1>
+
+<!-- QUIZ -->
+<section class="quiz">
+<h2>Interactive Quiz</h2>
+<p id="question"></p>
+<div id="answers"></div>
+<p id="score"></p>
+</section>
+
+<!-- CAROUSEL -->
+<section>
+<h2>Image Carousel</h2>
+<div class="carousel">
+<img id="carouselImage" src="https://picsum.photos/800/300?1">
+<br><br>
+<button onclick="prevImage()">Previous</button>
+<button onclick="nextImage()">Next</button>
+</div>
+</section>
+
+<!-- API -->
+<section class="api-box">
+<h2>Fetch Data from API</h2>
+<p id="joke">Click button to load joke</p>
+<button onclick="fetchJoke()">Get Joke</button>
+</section>
+
+<footer style="text-align:center;margin-top:30px;">
+Created by Muskan | Internship Task 3
+</footer>
+
+</div>
+
+<script>
+// QUIZ
+const quizData = [
+ {q:"HTML stands for?", a:["Hyper Text Markup Language","High Text Machine Language","Hyper Tool ML"], c:0},
+ {q:"CSS is used for?", a:["Logic","Design","Database"], c:1}
+];
+
+let index=0, score=0;
+
+function loadQuiz(){
+ document.getElementById("question").innerText=quizData[index].q;
+ let html="";
+ quizData[index].a.forEach((ans,i)=>{
+   html+=`<button onclick="check(${i})">${ans}</button>`;
+ });
+ document.getElementById("answers").innerHTML=html;
+}
+function check(i){
+ if(i==quizData[index].c) score++;
+ index++;
+ if(index<quizData.length) loadQuiz();
+ else document.getElementById("score").innerText="Score: "+score;
+}
+loadQuiz();
+
+// CAROUSEL
+let images=[
+ "https://picsum.photos/800/300?1",
+ "https://picsum.photos/800/300?2",
+ "https://picsum.photos/800/300?3"
+];
+let imgIndex=0;
+
+function nextImage(){
+ imgIndex=(imgIndex+1)%images.length;
+ document.getElementById("carouselImage").src=images[imgIndex];
+}
+function prevImage(){
+ imgIndex=(imgIndex-1+images.length)%images.length;
+ document.getElementById("carouselImage").src=images[imgIndex];
+}
+
+// API FETCH
+function fetchJoke(){
+ fetch("https://official-joke-api.appspot.com/random_joke")
+ .then(res=>res.json())
+ .then(data=>{
+   document.getElementById("joke").innerText=data.setup+" - "+data.punchline;
+ });
+}
+</script>
+
+</body>
+</html>
